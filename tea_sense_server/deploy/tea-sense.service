@@ -1,0 +1,26 @@
+[Unit]
+Description=Tea Sense TCP receiver and HTTP API
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=tea-sense
+Group=tea-sense
+WorkingDirectory=/opt/tea-sense
+EnvironmentFile=/etc/tea-sense/tea-sense.env
+ExecStart=/opt/tea-sense/.venv/bin/python -m app.main
+Environment=PYTHONUNBUFFERED=1
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=30s
+StateDirectory=tea-sense
+LogsDirectory=tea-sense
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target
